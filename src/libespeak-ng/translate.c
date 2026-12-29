@@ -1296,6 +1296,7 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 	bool space_inserted = false;
 	bool syllable_marked = false;
 	bool decimal_sep_count = false;
+	bool debug_number_language_case = false;
 	char *word;
 	char *p;
 	int j, k;
@@ -1330,6 +1331,8 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 		charix[ix] = 0;
 	MAKE_MEM_UNDEFINED(&source, sizeof(source));
 	terminator = ReadClause(tr, source, charix, &charix_top, N_TR_SOURCE, &tone, voice_change_name);
+	debug_number_language_case = (strstr(source, "A.25") != NULL) ||
+		(strstr(source, "سلام.25") != NULL) || (strstr(source, "word.25") != NULL);
 
 	if (terminator_out != NULL) {
 		*terminator_out = terminator;
@@ -1941,6 +1944,19 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 	}
 	words[0].flags |= FLAG_FIRST_WORD;
 
+	if (debug_number_language_case) {
+		int debug_ix;
+		fprintf(stderr, "DBG clause source=[%s] tokenized=[%s] count=%d\\n",
+			source, sbuf, word_count);
+		for (debug_ix = 0; debug_ix < word_count; debug_ix++) {
+			char *debug_word = &sbuf[words[debug_ix].start];
+			int debug_length = (int)strcspn(debug_word, " ");
+			fprintf(stderr, "DBG token %d=[%.*s] flags=%x number_language=%d\\n",
+				debug_ix, debug_length, debug_word, words[debug_ix].flags,
+				words[debug_ix].number_language);
+		}
+	}
+
 	// Each TranslateWord2 may require up to 7 phonemes
 	// and after this loop we require 2 phonemes
 	for (ix = 0; ix < word_count && (n_ph_list2 < N_PHONEME_LIST-7-2); ix++) {
@@ -2054,6 +2070,15 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 			pre_pause = 0;
 
 			dict_flags = TranslateWord2(tr, word, &words[ix], word_count - ix, words[ix].pre_pause);
+			if (debug_number_language_case) {
+				int debug_length = (int)strcspn(word, " ");
+				int debug_phoneme;
+				fprintf(stderr, "DBG result token %d=[%.*s] flags=%x number_language=%d phonemes=",
+					ix, debug_length, word, dict_flags, words[ix].number_language);
+				for (debug_phoneme = 0; (word_phonemes[debug_phoneme] != 0) && (debug_phoneme < 40); debug_phoneme++)
+					fprintf(stderr, "%02x ", (unsigned char)word_phonemes[debug_phoneme]);
+				fprintf(stderr, "\\n");
+			}
 
 			if (pre_pause > words[ix+1].pre_pause) {
 				words[ix+1].pre_pause = pre_pause;
