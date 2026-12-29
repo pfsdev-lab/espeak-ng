@@ -962,6 +962,21 @@ test_espeak_number_options()
 		espeakNUMBER_AUTO_DETECT);
 	char *auto_word_number = number_options_phonemes("fa", "سلام.25",
 		espeakNUMBER_AUTO_DETECT);
+	char *english_letter_number_2 = number_options_phonemes("fa", "B.123",
+		espeakNUMBER_ENGLISH);
+	char *english_long_word_number = number_options_phonemes("fa", "longword.67",
+		espeakNUMBER_ENGLISH);
+	char *english_persian_word_number = number_options_phonemes("fa", "کلمه.89",
+		espeakNUMBER_ENGLISH);
+	char *auto_letter_number_2 = number_options_phonemes("fa", "B.123",
+		espeakNUMBER_AUTO_DETECT);
+	char *auto_long_word_number = number_options_phonemes("fa", "longword.67",
+		espeakNUMBER_AUTO_DETECT);
+	char *auto_persian_word_number = number_options_phonemes("fa", "کلمه.89",
+		espeakNUMBER_AUTO_DETECT);
+	char *native_english_123 = number_options_phonemes("en", "123", 0);
+	char *native_english_67 = number_options_phonemes("en", "67", 0);
+	char *native_english_89 = number_options_phonemes("en", "89", 0);
 	char *english_dotted_com = number_options_phonemes("fa", "12.com",
 		espeakNUMBER_ENGLISH | espeakNUMBER_PRESERVE_DOT);
 	char *english_dotted_org = number_options_phonemes("fa", "123.org",
@@ -992,6 +1007,12 @@ test_espeak_number_options()
 	test_number_uses_english(english_latin_word_number, native_english_25);
 	test_number_uses_english(auto_letter_number, native_english_25);
 	test_number_uses_english(auto_word_number, native_english_25);
+	test_number_uses_english(english_letter_number_2, native_english_123);
+	test_number_uses_english(english_long_word_number, native_english_67);
+	test_number_uses_english(english_persian_word_number, native_english_89);
+	test_number_uses_english(auto_letter_number_2, native_english_123);
+	test_number_uses_english(auto_long_word_number, native_english_67);
+	test_number_uses_english(auto_persian_word_number, native_english_89);
 	/* The suffix must match normal translation by the original voice. */
 	test_number_suffix_uses_voice(english_dotted_identifier, voice_ir);
 	test_number_suffix_uses_voice(english_dotted_com, voice_com);
@@ -1031,6 +1052,15 @@ test_espeak_number_options()
 	free(english_latin_word_number);
 	free(auto_letter_number);
 	free(auto_word_number);
+	free(english_letter_number_2);
+	free(english_long_word_number);
+	free(english_persian_word_number);
+	free(auto_letter_number_2);
+	free(auto_long_word_number);
+	free(auto_persian_word_number);
+	free(native_english_123);
+	free(native_english_67);
+	free(native_english_89);
 	free(auto_latin);
 	free(auto_persian);
 	free(voice_persian);
