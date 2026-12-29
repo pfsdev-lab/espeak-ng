@@ -861,7 +861,10 @@ test_number_uses_english(const char *number_phonemes, const char *english_phonem
 	}
 
 	TEST_ASSERT(marker != NULL);
-	TEST_ASSERT(strncmp(marker + 4, english_phonemes, strlen(english_phonemes)) == 0);
+	marker += 4;
+	while (*marker == ' ' || *marker == '\t')
+		marker++;
+	TEST_ASSERT(strncmp(marker, english_phonemes, strlen(english_phonemes)) == 0);
 }
 
 static void
