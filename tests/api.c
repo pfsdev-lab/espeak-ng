@@ -947,7 +947,7 @@ test_espeak_number_options()
 	 * original Persian voice's pronunciation and phoneme table. */
 	char *english_decimal = number_options_phonemes("fa", "12.5", espeakNUMBER_ENGLISH);
 	char *english_dotted_identifier = number_options_phonemes("fa", "4.ir",
-		espeakNUMBER_ENGLISH);
+		espeakNUMBER_ENGLISH | espeakNUMBER_PRESERVE_DOT);
 	char *native_english_25 = number_options_phonemes("en", "25", 0);
 	char *english_letter_number = number_options_phonemes("fa", "A.25",
 		espeakNUMBER_ENGLISH);
@@ -960,24 +960,24 @@ test_espeak_number_options()
 	char *auto_word_number = number_options_phonemes("fa", "سلام.25",
 		espeakNUMBER_AUTO_DETECT);
 	char *english_dotted_com = number_options_phonemes("fa", "12.com",
-		espeakNUMBER_ENGLISH);
+		espeakNUMBER_ENGLISH | espeakNUMBER_PRESERVE_DOT);
 	char *english_dotted_org = number_options_phonemes("fa", "123.org",
-		espeakNUMBER_ENGLISH);
+		espeakNUMBER_ENGLISH | espeakNUMBER_PRESERVE_DOT);
 	char *english_dotted_long = number_options_phonemes("fa", "12345.org",
-		espeakNUMBER_ENGLISH);
+		espeakNUMBER_ENGLISH | espeakNUMBER_PRESERVE_DOT);
 	char *voice_ir = number_options_phonemes("fa", "ir", 0);
 	char *voice_com = number_options_phonemes("fa", "com", 0);
 	char *voice_org = number_options_phonemes("fa", "org", 0);
 	char *voice_iran = number_options_phonemes("fa", "ایران", 0);
 	char *english_dotted_persian = number_options_phonemes("fa", "4.ایران",
-		espeakNUMBER_ENGLISH);
+		espeakNUMBER_ENGLISH | espeakNUMBER_PRESERVE_DOT);
 	char *auto_dotted_persian = number_options_phonemes("fa", "4.ایران",
-		espeakNUMBER_AUTO_DETECT);
+		espeakNUMBER_AUTO_DETECT | espeakNUMBER_PRESERVE_DOT);
 	char *auto_dotted_identifier = number_options_phonemes("fa", "4.ir",
-		espeakNUMBER_AUTO_DETECT);
+		espeakNUMBER_AUTO_DETECT | espeakNUMBER_PRESERVE_DOT);
 	char *jbo_suffix = number_options_phonemes("jbo", "na", 0);
 	char *english_dotted_jbo = number_options_phonemes("jbo", "4.na",
-		espeakNUMBER_ENGLISH);
+		espeakNUMBER_ENGLISH | espeakNUMBER_PRESERVE_DOT);
 	TEST_ASSERT(strncmp(english_decimal, "(en)", 4) == 0);
 	TEST_ASSERT(count_phoneme_marker(english_decimal, "(fa)") >= 2);
 	TEST_ASSERT(count_phoneme_marker(english_decimal, "(en)") >= 2);
