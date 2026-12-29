@@ -848,7 +848,7 @@ static void
 test_number_uses_english(const char *number_phonemes, const char *english_phonemes)
 {
 	static int case_number = 0;
-	fprintf(stderr, "number language case %d\\nactual: %s\\nexpected: %s\\n",
+	fprintf(stderr, "number language case %d\nactual: %s\nexpected: %s\n",
 		++case_number, number_phonemes, english_phonemes);
 	const char *marker = NULL;
 	const char *p = number_phonemes;
