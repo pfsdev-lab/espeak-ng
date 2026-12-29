@@ -1819,7 +1819,15 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 			} else if (lookupwchar(breaks, c) != 0)
 				c = ' '; // various characters to treat as space
 			else if (iswdigit(c)) {
-				if (tr->langopts.tone_numbers && IsAlpha(prev_out) && !IsDigit(next_in)) {
+				/* Keep letter.number identifiers split so the numeric part can
+				 * use the configured number-pronunciation language. The dot stays
+				 * with the preceding word and is pronounced by its own voice. */
+				if ((GetNumberOptions() & espeakNUMBER_PRESERVE_DOT) &&
+				    (GetNumberOptions() & (espeakNUMBER_ENGLISH | espeakNUMBER_AUTO_DETECT)) &&
+				    (prev_out == '.') && IsAlpha(prev_out2)) {
+					c = ' ';
+					space_inserted = true;
+				} else if (tr->langopts.tone_numbers && IsAlpha(prev_out) && !IsDigit(next_in)) {
 				} else if ((prev_out != ' ') && !iswdigit(prev_out)) {
 					if ((prev_out != tr->langopts.decimal_sep) || ((decimal_sep_count == true) && (tr->langopts.decimal_sep == ','))) {
 						c = ' ';
