@@ -1822,8 +1822,7 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 				/* Keep letter.number identifiers split so the numeric part can
 				 * use the configured number-pronunciation language. The dot stays
 				 * with the preceding word and is pronounced by its own voice. */
-				if ((GetNumberOptions() & espeakNUMBER_PRESERVE_DOT) &&
-				    (GetNumberOptions() & (espeakNUMBER_ENGLISH | espeakNUMBER_AUTO_DETECT)) &&
+				if ((GetNumberOptions() & (espeakNUMBER_ENGLISH | espeakNUMBER_AUTO_DETECT)) &&
 				    (prev_out == '.') && IsAlpha(prev_out2)) {
 					c = ' ';
 					space_inserted = true;
