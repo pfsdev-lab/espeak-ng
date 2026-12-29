@@ -1789,7 +1789,7 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 					// multiple dots, separate by spaces. Note >3 dots has been replaced by elipsis
 					c = ' ';
 					space_inserted = true;
-				} else if ((word_count > 0) && !(words[word_count-1].flags & FLAG_NOSPACE) && IsAlpha(prev_out)) {
+				} else if ((word_count > 0) && !(words[word_count-1].flags & FLAG_NOSPACE) && IsAlpha(prev_in)) {
 					// dot after a word, with space following, probably an abbreviation
 					words[word_count-1].flags |= FLAG_HAS_DOT;
 
