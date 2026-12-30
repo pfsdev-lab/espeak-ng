@@ -135,6 +135,7 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 	int ix = 0;
 	int j;
 	int insert_ph = 0;
+	bool insert_word_pause = false;
 	PHONEME_LIST *phlist;
 	PHONEME_TAB *ph = NULL;
 	PHONEME_TAB *next;
@@ -272,6 +273,9 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 			// That's OK because we don't look backwards from plist3   *** but CountVowelPosition() and isAfterStress does !!!
 			j--;
 			plist3 = plist3_inserted = &ph_list3[j];
+			if (insert_word_pause)
+				plist3->synthflags |= SFLAG_WORD_PAUSE;
+			insert_word_pause = false;
 			if (j > 0) {
 				// move all previous phonemes in the word back one place
 				int k;
@@ -322,6 +326,7 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 			ph2 = ph;
 
 			insert_ph = plist3->phcode;
+			insert_word_pause = false;
 			ph = phoneme_tab[alternative];
 			plist3->ph = ph;
 			plist3->phcode = alternative;
@@ -397,6 +402,7 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 				if ((ph->type != phVOWEL) && (tr->langopts.vowel_pause & 0x200)) {
 					// add a pause after a word which ends in a consonant
 					insert_ph = phonPAUSE_NOLINK;
+					insert_word_pause = true;
 				}
 
 				if (next->type == phVOWEL) {
@@ -404,14 +410,17 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 						// break before a word which starts with a vowel
 						if (x == 0xc)
 							insert_ph = phonPAUSE_NOLINK;
+							insert_word_pause = true;
 						else
 							insert_ph = phonPAUSE_VSHORT;
+							insert_word_pause = true;
 					}
 
 					if ((ph->type == phVOWEL) && ((x = tr->langopts.vowel_pause & 0x03) != 0)) {
 						// adjacent vowels over a word boundary
 						if (x == 2)
 							insert_ph = phonPAUSE_SHORT;
+							insert_word_pause = true;
 						else
 							insert_ph = phonPAUSE_VSHORT;
 					}
@@ -428,10 +437,12 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 					if ((x > 1) || ((insert_ph != phonPAUSE_SHORT) && (insert_ph != phonPAUSE_NOLINK))) {
 						// don't reduce the pause
 						insert_ph = pause_phonemes[x];
+						insert_word_pause = true;
 					}
 				}
 				if (option_wordgap > 0)
 					insert_ph = phonPAUSE_LONG;
+					insert_word_pause = true;
 			}
 		}
 
@@ -439,6 +450,7 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 
 		if ((insert_ph == 0) && (phdata.pd_param[pd_APPENDPHONEME] != 0))
 			insert_ph = phdata.pd_param[pd_APPENDPHONEME];
+			insert_word_pause = false;
 
 		if (deleted == false) {
 			phlist[ix].ph = ph;
