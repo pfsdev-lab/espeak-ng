@@ -1177,6 +1177,7 @@ main(int argc, char **argv)
 	test_espeak_text_to_phonemes_16bit();
 	test_espeak_set_parameter_punctuation_and_capitals();
 	test_espeak_number_options();
+	test_reduce_delay_audio_duration();
 
 	test_espeak_synth();
 	test_espeak_synth(); // Check that this does not crash when run a second time.
