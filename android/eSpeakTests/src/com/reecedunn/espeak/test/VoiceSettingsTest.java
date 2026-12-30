@@ -95,6 +95,20 @@ public class VoiceSettingsTest extends TextToSpeechTestCase
         }
     }
 
+    @Test
+    public void testReduceDelayPreference()
+    {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.clear();
+        editor.putString(VoiceSettings.PREF_REDUCE_DELAY, "65");
+        editor.commit();
+
+        SpeechSynthesis synth = new SpeechSynthesis(getContext(), mCallback);
+        VoiceSettings settings = new VoiceSettings(prefs, synth);
+        assertThat(settings.getReduceDelay(), is(65));
+    }
+
     // Old Settings
 
     @Test
