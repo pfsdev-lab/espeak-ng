@@ -130,6 +130,13 @@ public class VoiceSettings {
         return range;
     }
 
+    public int getReduceDelay() {
+        int value = getPreferenceValue(PREF_REDUCE_DELAY, mEngine.ReduceDelay.getDefaultValue());
+        if (value < mEngine.ReduceDelay.getMinValue()) value = mEngine.ReduceDelay.getMinValue();
+        if (value > mEngine.ReduceDelay.getMaxValue()) value = mEngine.ReduceDelay.getMaxValue();
+        return value;
+    }
+
     public int getPunctuationLevel() {
         int min = mEngine.Punctuation.getMinValue();
         int max = mEngine.Punctuation.getMaxValue();
