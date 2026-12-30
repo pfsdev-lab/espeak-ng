@@ -427,6 +427,7 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 					if (((plist3+1)->stresslevel >= 4) && (tr->langopts.vowel_pause & 0x100)) {
 						// pause before a words which starts with a stressed vowel
 						insert_ph = phonPAUSE_SHORT;
+						insert_word_pause = true;
 					}
 				}
 			}
