@@ -197,6 +197,10 @@ int PauseLength(int pause, int control)
 
 	if (len < speed.min_pause)
 		len = speed.min_pause; // mS, limit the amount to which pauses can be shortened
+	// A non-zero requested pause must never become a zero-length pause,
+	// including when the speech-rate scaling factor rounds down.
+	if (pause > 0 && len == 0)
+		len = 1;
 	return len;
 }
 
