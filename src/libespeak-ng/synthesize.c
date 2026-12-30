@@ -170,6 +170,19 @@ static void DoPitch(const unsigned char *env, int pitch1, int pitch2)
 	WcmdqInc();
 }
 
+static int ReduceWordPause(int pause)
+{
+	int reduce_delay = param_stack[0].parameter[espeakREDUCE_DELAY];
+
+	if (pause <= 0 || reduce_delay <= 0)
+		return pause;
+
+	pause = (pause * (100 - reduce_delay)) / 100;
+	// Keep a non-zero nominal pause. PauseLength() applies the engine's
+	// minimum pause duration, so even 100% reduction remains natural.
+	return (pause > 0) ? pause : 1;
+}
+
 int PauseLength(int pause, int control)
 {
 	unsigned int len;
@@ -1230,7 +1243,7 @@ int Generate(PHONEME_LIST *phoneme_list, int *n_ph, bool resume)
 		if ((p->prepause > 0) && !(p->ph->phflags & phPREVOICE)) {
 			int pause = p->prepause;
 			if (p->newword & PHLIST_START_OF_WORD)
-				pause = (pause * (100 - param_stack[0].parameter[espeakREDUCE_DELAY])) / 100;
+				pause = ReduceWordPause(pause);
 			if (pause > 0)
 				DoPause(pause, 1);
 		}
@@ -1422,8 +1435,11 @@ int Generate(PHONEME_LIST *phoneme_list, int *n_ph, bool resume)
 				StartSyllable();
 			InterpretPhoneme(NULL, 0, p, phoneme_list, &phdata, &worddata);
 
-			if ((value = (phdata.pd_param[i_PAUSE_BEFORE] - p->prepause)) > 0)
+			if ((value = (phdata.pd_param[i_PAUSE_BEFORE] - p->prepause)) > 0) {
+				if (p->newword & PHLIST_START_OF_WORD)
+					value = ReduceWordPause(value);
 				DoPause(value, 1);
+			}
 			fmtp.std_length = phdata.pd_param[i_SET_LENGTH]*2;
 			fmtp.fmt_addr = phdata.sound_addr[pd_FMT];
 			fmtp.fmt_amp = phdata.sound_param[pd_FMT];
