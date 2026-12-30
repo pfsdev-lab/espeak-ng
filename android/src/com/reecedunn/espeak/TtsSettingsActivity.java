@@ -486,9 +486,15 @@ public class TtsSettingsActivity extends PreferenceActivity {
         group.addPreference(createVoiceVariantPreference(context, settings, R.string.espeak_variant));
         group.addPreference(createSpeakPunctuationPreference(context, settings, R.string.espeak_speak_punctuation));
         group.addPreference(createUnicodeNormalizationPreference(context));
-        group.addPreference(createNumberDecimalPreference(context));
-        group.addPreference(createNumberTimePreference(context));
-        group.addPreference(createNumberLanguagePreference(context));
+        ListPreference numberDecimal = createNumberDecimalPreference(context);
+        group.addPreference(numberDecimal);
+        setCurrentEntrySummary(numberDecimal);
+        ListPreference numberTime = createNumberTimePreference(context);
+        group.addPreference(numberTime);
+        setCurrentEntrySummary(numberTime);
+        ListPreference numberLanguage = createNumberLanguagePreference(context);
+        group.addPreference(numberLanguage);
+        setCurrentEntrySummary(numberLanguage);
         group.addPreference(createNumberDotPreference(context));
 
         if (isWatch) {
@@ -516,7 +522,6 @@ public class TtsSettingsActivity extends PreferenceActivity {
         pref.setDefaultValue("digits");
         pref.setPersistent(true);
         pref.setOnPreferenceChangeListener(mOnPreferenceChanged);
-        setCurrentEntrySummary(pref);
         return pref;
     }
 
