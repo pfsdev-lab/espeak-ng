@@ -1830,11 +1830,12 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 			} else if (lookupwchar(breaks, c) != 0)
 				c = ' '; // various characters to treat as space
 			else if (iswdigit(c)) {
-				/* The dot has its own token; close it so the numeric token starts
-				 * with a digit and reaches TranslateNumber(). */
-				if (number_prefix_dot && (prev_out == '.')) {
-					c = ' ';
-					space_inserted = true;
+				/* Finish the dotted-prefix boundary before translating the number. */
+				if (number_prefix_dot) {
+					if (prev_out == '.') {
+						c = ' ';
+						space_inserted = true;
+					}
 					number_prefix_dot = false;
 				} else if (tr->langopts.tone_numbers && IsAlpha(prev_out) && !IsDigit(next_in)) {
 				} else if ((prev_out != ' ') && !iswdigit(prev_out)) {
@@ -2064,6 +2065,7 @@ void TranslateClauseWithTerminator(Translator *tr, int *tone_out, char **voice_c
 			pre_pause = 0;
 
 			dict_flags = TranslateWord2(tr, word, &words[ix], word_count - ix, words[ix].pre_pause);
+
 			if (pre_pause > words[ix+1].pre_pause) {
 				words[ix+1].pre_pause = pre_pause;
 				pre_pause = 0;
