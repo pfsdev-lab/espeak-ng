@@ -689,6 +689,8 @@ test_reduce_delay_audio_duration(void) {
 	// punctuation pause must therefore remain unchanged.
 	long en_punctuation_default = _test_reduce_delay_duration("en", "One.", 0);
 	long en_punctuation_reduced = _test_reduce_delay_duration("en", "One.", 100);
+	printf("Reduce delay samples: en=%ld/%ld punctuation=%ld/%ld\\n",
+	       en_default, en_reduced, en_punctuation_default, en_punctuation_reduced);
 	TEST_ASSERT(en_punctuation_default == en_punctuation_reduced);
 
 	// Verify that the behaviour is not specific to the English voice.
