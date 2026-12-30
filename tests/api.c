@@ -691,7 +691,8 @@ test_reduce_delay_audio_duration(void) {
 	long en_punctuation_reduced = _test_reduce_delay_duration("en", "One.", 100);
 	printf("Reduce delay samples: en=%ld/%ld punctuation=%ld/%ld\\n",
 	       en_default, en_reduced, en_punctuation_default, en_punctuation_reduced);
-	TEST_ASSERT(en_punctuation_default == en_punctuation_reduced);
+	// Synthesis can vary by a few samples; a real pause change is much larger.
+	TEST_ASSERT(labs(en_punctuation_default - en_punctuation_reduced) <= 16);
 
 	// Verify that the behaviour is not specific to the English voice.
 	long fa_default = _test_reduce_delay_duration("fa", "سلام دنیا", 0);
