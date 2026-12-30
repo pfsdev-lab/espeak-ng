@@ -58,6 +58,7 @@ extern "C"
 #define SFLAG_PROMOTE_STRESS   0x40 // this unstressed word can be promoted to stressed
 
 #define SFLAG_NEXT_PAUSE     0x2000 // consider next phoneme as pause
+#define SFLAG_WORD_PAUSE     0x1000 // automatically inserted pause at a word boundary
 
 // embedded command numbers
 #define EMBED_P     1 // pitch
