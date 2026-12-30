@@ -72,6 +72,7 @@ public class VoiceSettingsTest extends TextToSpeechTestCase
         assertThat(settings.getVolume(), is(synth.Volume.getDefaultValue()));
         assertThat(settings.getPunctuationLevel(), is(SpeechSynthesis.PUNCT_NONE));
         assertThat(settings.getPunctuationCharacters(), is(nullValue()));
+        assertThat(settings.getReduceDelay(), is(0));
         assertThat(settings.isUnicodeNormalizationEnabled(), is(true));
 
         try {
@@ -92,6 +93,20 @@ public class VoiceSettingsTest extends TextToSpeechTestCase
         } catch (JSONException e) {
             assertThat(e.toString(), is(nullValue())); // This will be false; used to report exception.
         }
+    }
+
+    @Test
+    public void testReduceDelayPreference()
+    {
+        SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(getContext());
+        SharedPreferences.Editor editor = prefs.edit();
+        editor.clear();
+        editor.putString(VoiceSettings.PREF_REDUCE_DELAY, "65");
+        editor.commit();
+
+        SpeechSynthesis synth = new SpeechSynthesis(getContext(), mCallback);
+        VoiceSettings settings = new VoiceSettings(prefs, synth);
+        assertThat(settings.getReduceDelay(), is(65));
     }
 
     // Old Settings

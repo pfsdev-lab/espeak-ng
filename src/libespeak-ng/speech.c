@@ -373,6 +373,7 @@ const int param_defaults[N_SPEECH_PARAM] = {
 	0,   // emphasis
 	0,   // line length
 	0,   // voice type
+	0,   // reduce automatic inter-word pauses (%)
 };
 
 

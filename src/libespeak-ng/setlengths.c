@@ -334,6 +334,12 @@ espeak_ng_STATUS SetParameter(int parameter, int value, int relative)
 	case espeakWORDGAP:
 		option_wordgap = new_value;
 		break;
+	case espeakREDUCE_DELAY:
+		if (new_value < 0) new_value = 0;
+		if (new_value > 100) new_value = 100;
+		param_stack[0].parameter[parameter] = new_value;
+		saved_parameters[parameter] = new_value;
+		break;
 	case espeakINTONATION:
 		if (translator != NULL && (new_value & 0xff) != 0)
 			translator->langopts.intonation_group = new_value & 0xff;

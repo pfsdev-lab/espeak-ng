@@ -258,6 +258,7 @@ public class TtsSettingsActivity extends PreferenceActivity {
         pref.addParameter(voiceParameter(context, engine.Pitch, VoiceSettings.PREF_PITCH, R.string.setting_default_pitch));
         pref.addParameter(voiceParameter(context, engine.PitchRange, VoiceSettings.PREF_PITCH_RANGE, R.string.espeak_pitch_range));
         pref.addParameter(voiceParameter(context, engine.Volume, VoiceSettings.PREF_VOLUME, R.string.espeak_volume));
+        pref.addParameter(voiceParameter(context, engine.ReduceDelay, VoiceSettings.PREF_REDUCE_DELAY, R.string.setting_reduce_delay));
         pref.setSummary(pref.buildSummary());
         return pref;
     }

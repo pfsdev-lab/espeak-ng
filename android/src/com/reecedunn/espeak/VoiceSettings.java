@@ -41,6 +41,7 @@ public class VoiceSettings {
     public static final String PREF_NUMBER_TIME = "espeak_number_time";
     public static final String PREF_NUMBER_DOT = "espeak_number_dot";
     public static final String PREF_NUMBER_LANGUAGE = "espeak_number_language";
+    public static final String PREF_REDUCE_DELAY = "espeak_reduce_delay";
     public static final int RATE_BOOST_MULTIPLIER = 3;
 
     public static final String PRESET_VARIANT = "variant";
@@ -127,6 +128,13 @@ public class VoiceSettings {
         if (range > max) range = max;
         if (range < min) range = min;
         return range;
+    }
+
+    public int getReduceDelay() {
+        int value = getPreferenceValue(PREF_REDUCE_DELAY, mEngine.ReduceDelay.getDefaultValue());
+        if (value < mEngine.ReduceDelay.getMinValue()) value = mEngine.ReduceDelay.getMinValue();
+        if (value > mEngine.ReduceDelay.getMaxValue()) value = mEngine.ReduceDelay.getMaxValue();
+        return value;
     }
 
     public int getPunctuationLevel() {

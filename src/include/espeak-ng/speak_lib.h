@@ -449,6 +449,7 @@ typedef enum {
   espeakEMPHASIS,   /* internal use */
   espeakLINELENGTH, /* internal use */
   espeakVOICETYPE,  // internal, 1=mbrola
+  espeakREDUCE_DELAY, // percentage reduction of automatic inter-word pauses
   N_SPEECH_PARAM    /* last enum */
 } espeak_PARAMETER;
 
@@ -491,6 +492,9 @@ ESPEAK_API espeak_ERROR espeak_SetNumberOptions(int options);
             of a word raised to indicate it has a capital letter.
 
       espeakWORDGAP:  pause between words, units of 10mS (at the default speed)
+
+      espeakREDUCE_DELAY: reduce automatic pauses before words, range 0-100 percent.
+                         0 preserves the default timing; 100 removes these automatic pauses.
 
    Return: EE_OK: operation achieved
            EE_BUFFER_FULL: the command can not be buffered;
