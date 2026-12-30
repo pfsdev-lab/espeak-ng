@@ -449,6 +449,7 @@ typedef enum {
   espeakEMPHASIS,   /* internal use */
   espeakLINELENGTH, /* internal use */
   espeakVOICETYPE,  // internal, 1=mbrola
+  espeakREDUCE_DELAY, // percentage reduction of automatic inter-word pauses
   N_SPEECH_PARAM    /* last enum */
 } espeak_PARAMETER;
 
