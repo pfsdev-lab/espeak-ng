@@ -33,7 +33,7 @@
   <string name="espeak_volume">Volume</string>
   <string name="formatter_wpm">%s WPM</string>
   <string name="formatter_percentage">%s%%</string>
-  <string name="resetToDefault">Reset to default</string>
+  <string name="resetToDefault">Set to default</string>
   <string name="espeak_pitch_range">Pitch variation</string>
   <string name="espeak_variant">Voice variant</string>
   <string name="espeak_voice_settings">Voice settings</string>
