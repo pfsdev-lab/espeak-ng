@@ -648,6 +648,57 @@ test_espeak_ng_phoneme_events(int enabled, int ipa) {
 
 // endregion
 
+// region reduce delay audio duration
+
+static long _test_reduce_delay_samples;
+
+static int
+_test_reduce_delay_cb(short *samples, int num_samples, espeak_EVENT *events) {
+	(void) samples;
+	(void) events;
+	if (num_samples > 0)
+		_test_reduce_delay_samples += num_samples;
+	return 0;
+}
+
+static long
+_test_reduce_delay_duration(const char *voice, const char *text, int reduce_delay) {
+	TEST_ASSERT(espeak_Initialize(AUDIO_OUTPUT_RETRIEVAL, 0, NULL, 0) == 22050);
+	TEST_ASSERT(espeak_SetVoiceByName(voice) == EE_OK);
+	TEST_ASSERT(espeak_SetParameter(espeakREDUCE_DELAY, reduce_delay, 0) == EE_OK);
+	espeak_SetSynthCallback(_test_reduce_delay_cb);
+	_test_reduce_delay_samples = 0;
+	TEST_ASSERT(espeak_Synth(text, strlen(text) + 1, 0, POS_CHARACTER, 0,
+		espeakCHARS_UTF8, NULL, NULL) == EE_OK);
+	TEST_ASSERT(espeak_Synchronize() == EE_OK);
+	long samples = _test_reduce_delay_samples;
+	TEST_ASSERT(espeak_Terminate() == EE_OK);
+	return samples;
+}
+
+static void
+test_reduce_delay_audio_duration(void) {
+	printf("testing Reduce delay audio duration\n");
+
+	// A multiword phrase must become measurably shorter at 100% reduction.
+	long en_default = _test_reduce_delay_duration("en", "One two three", 0);
+	long en_reduced = _test_reduce_delay_duration("en", "One two three", 100);
+	TEST_ASSERT(en_default > en_reduced);
+
+	// A single-word utterance has no inter-word pause to reduce; its
+	// punctuation pause must therefore remain unchanged.
+	long en_punctuation_default = _test_reduce_delay_duration("en", "One.", 0);
+	long en_punctuation_reduced = _test_reduce_delay_duration("en", "One.", 100);
+	TEST_ASSERT(en_punctuation_default == en_punctuation_reduced);
+
+	// Verify that the behaviour is not specific to the English voice.
+	long fa_default = _test_reduce_delay_duration("fa", "سلام دنیا", 0);
+	long fa_reduced = _test_reduce_delay_duration("fa", "سلام دنیا", 100);
+	TEST_ASSERT(fa_default > fa_reduced);
+}
+
+// endregion
+
 // region word event positions
 
 static long _test_word_event_frames;
