@@ -793,6 +793,13 @@ test_espeak_set_parameter_punctuation_and_capitals()
 	TEST_ASSERT(espeak_SetParameter(espeakCAPITALS, 2, 0) == EE_OK);
 	TEST_ASSERT(espeak_GetParameter(espeakCAPITALS, 1) == 2);
 
+	TEST_ASSERT(espeak_SetParameter(espeakREDUCE_DELAY, 50, 0) == EE_OK);
+	TEST_ASSERT(espeak_GetParameter(espeakREDUCE_DELAY, 1) == 50);
+	TEST_ASSERT(espeak_SetParameter(espeakREDUCE_DELAY, 150, 0) == EE_OK);
+	TEST_ASSERT(espeak_GetParameter(espeakREDUCE_DELAY, 1) == 100);
+	TEST_ASSERT(espeak_SetParameter(espeakREDUCE_DELAY, -10, 0) == EE_OK);
+	TEST_ASSERT(espeak_GetParameter(espeakREDUCE_DELAY, 1) == 0);
+
 	TEST_ASSERT(espeak_Terminate() == EE_OK);
 }
 
