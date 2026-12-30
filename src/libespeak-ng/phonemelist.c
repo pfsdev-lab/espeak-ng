@@ -432,7 +432,7 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 				}
 			}
 
-			if ((plist3 != plist3_inserted) && (ix > 0)) {
+			if ((plist3 != plist3_inserted) && (ix > 0) && (next->type != phPAUSE)) {
 				if ((x = (tr->langopts.word_gap & 0x7)) != 0) {
 					if ((x > 1) || ((insert_ph != phonPAUSE_SHORT) && (insert_ph != phonPAUSE_NOLINK))) {
 						// don't reduce the pause
