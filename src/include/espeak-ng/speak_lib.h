@@ -493,6 +493,9 @@ ESPEAK_API espeak_ERROR espeak_SetNumberOptions(int options);
 
       espeakWORDGAP:  pause between words, units of 10mS (at the default speed)
 
+      espeakREDUCE_DELAY: reduce automatic pauses before words, range 0-100 percent.
+                         0 preserves the default timing; 100 removes these automatic pauses.
+
    Return: EE_OK: operation achieved
            EE_BUFFER_FULL: the command can not be buffered;
              you may try after a while to call the function again.
