@@ -33,6 +33,7 @@
 #include <espeak-ng/encoding.h>
 
 #include "synthesize.h"
+#include "readclause.h"           // for param_stack
 #include "dictionary.h"           // for WritePhMnemonic, GetTranslatedPhone...
 #include "intonation.h"           // for CalcPitches
 #include "mbrola.h"               // for MbrolaGenerate, mbrola_name
