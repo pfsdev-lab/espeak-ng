@@ -500,6 +500,7 @@ public class TtsSettingsActivity extends PreferenceActivity {
             group.addPreference(createSeekBarPreference(context, engine.Pitch, VoiceSettings.PREF_PITCH, R.string.setting_default_pitch));
             group.addPreference(createSeekBarPreference(context, engine.PitchRange, VoiceSettings.PREF_PITCH_RANGE, R.string.espeak_pitch_range));
             group.addPreference(createSeekBarPreference(context, engine.Volume, VoiceSettings.PREF_VOLUME, R.string.espeak_volume));
+            group.addPreference(createSeekBarPreference(context, engine.ReduceDelay, VoiceSettings.PREF_REDUCE_DELAY, R.string.setting_reduce_delay));
         } else {
             group.addPreference(createVoiceParamsPreference(context, engine, R.string.espeak_voice_settings));
         }
