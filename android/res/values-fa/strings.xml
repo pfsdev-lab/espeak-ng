@@ -68,4 +68,17 @@
     <item>خواندن اعداد به انگلیسی</item>
     <item>تشخیص خودکار زبان از خط رقم‌ها</item>
   </string-array>
+  <string-array name="number_decimal_values">
+    <item>digits</item>
+    <item>number</item>
+  </string-array>
+  <string-array name="number_time_values">
+    <item>colon</item>
+    <item>without_colon</item>
+  </string-array>
+  <string-array name="number_language_values">
+    <item>voice</item>
+    <item>english</item>
+    <item>auto</item>
+  </string-array>
 </resources>
