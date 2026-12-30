@@ -1246,7 +1246,8 @@ int Generate(PHONEME_LIST *phoneme_list, int *n_ph, bool resume)
 
 		if ((p->prepause > 0) && !(p->ph->phflags & phPREVOICE)) {
 			int pause = p->prepause;
-			if (p->newword & PHLIST_START_OF_WORD)
+			if ((p->newword & PHLIST_START_OF_WORD) &&
+			    !(p->newword & PHLIST_START_OF_SENTENCE))
 				pause = ReduceWordPause(pause);
 			if (pause > 0)
 				DoPause(pause, 1);
