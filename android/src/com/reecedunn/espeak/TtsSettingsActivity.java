@@ -515,6 +515,7 @@ public class TtsSettingsActivity extends PreferenceActivity {
         pref.setDefaultValue("digits");
         pref.setPersistent(true);
         pref.setOnPreferenceChangeListener(mOnPreferenceChanged);
+        setCurrentEntrySummary(pref);
         return pref;
     }
 
@@ -528,6 +529,7 @@ public class TtsSettingsActivity extends PreferenceActivity {
         pref.setDefaultValue("colon");
         pref.setPersistent(true);
         pref.setOnPreferenceChangeListener(mOnPreferenceChanged);
+        setCurrentEntrySummary(pref);
         return pref;
     }
 
@@ -541,7 +543,15 @@ public class TtsSettingsActivity extends PreferenceActivity {
         pref.setDefaultValue("voice");
         pref.setPersistent(true);
         pref.setOnPreferenceChangeListener(mOnPreferenceChanged);
+        setCurrentEntrySummary(pref);
         return pref;
+    }
+
+    private static void setCurrentEntrySummary(ListPreference preference) {
+        final CharSequence entry = preference.getEntry();
+        if (entry != null) {
+            preference.setSummary(entry);
+        }
     }
 
     private static CheckBoxPreference createNumberDotPreference(Context context) {
