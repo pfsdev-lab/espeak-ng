@@ -1268,7 +1268,10 @@ int Generate(PHONEME_LIST *phoneme_list, int *n_ph, bool resume)
 		switch (p->type)
 		{
 		case phPAUSE:
-			DoPause(p->length, 0);
+			if (p->synthflags & SFLAG_WORD_PAUSE)
+				DoPause(ReduceWordPause(p->length), 0);
+			else
+				DoPause(p->length, 0);
 			p->std_length = p->ph->std_length;
 			break;
 		case phSTOP:
@@ -1439,11 +1442,8 @@ int Generate(PHONEME_LIST *phoneme_list, int *n_ph, bool resume)
 				StartSyllable();
 			InterpretPhoneme(NULL, 0, p, phoneme_list, &phdata, &worddata);
 
-			if ((value = (phdata.pd_param[i_PAUSE_BEFORE] - p->prepause)) > 0) {
-				if (p->newword & PHLIST_START_OF_WORD)
-					value = ReduceWordPause(value);
+			if ((value = (phdata.pd_param[i_PAUSE_BEFORE] - p->prepause)) > 0)
 				DoPause(value, 1);
-			}
 			fmtp.std_length = phdata.pd_param[i_SET_LENGTH]*2;
 			fmtp.fmt_addr = phdata.sound_addr[pd_FMT];
 			fmtp.fmt_amp = phdata.sound_param[pd_FMT];
