@@ -273,9 +273,6 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 			// That's OK because we don't look backwards from plist3   *** but CountVowelPosition() and isAfterStress does !!!
 			j--;
 			plist3 = plist3_inserted = &ph_list3[j];
-			if (insert_word_pause)
-				plist3->synthflags |= SFLAG_WORD_PAUSE;
-			insert_word_pause = false;
 			if (j > 0) {
 				// move all previous phonemes in the word back one place
 				int k;
@@ -288,6 +285,9 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 					memcpy(&ph_list3[k-1], &ph_list3[k], sizeof(*plist3));
 			}
 			memset(&plist3[0], 0, sizeof(*plist3));
+			if (insert_word_pause)
+				plist3->synthflags |= SFLAG_WORD_PAUSE;
+			insert_word_pause = false;
 			plist3->phcode = insert_ph;
 			ph = phoneme_tab[insert_ph];
 			plist3->ph = ph;
@@ -410,19 +410,18 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 						// break before a word which starts with a vowel
 						if (x == 0xc)
 							insert_ph = phonPAUSE_NOLINK;
-							insert_word_pause = true;
 						else
 							insert_ph = phonPAUSE_VSHORT;
-							insert_word_pause = true;
+						insert_word_pause = true;
 					}
 
 					if ((ph->type == phVOWEL) && ((x = tr->langopts.vowel_pause & 0x03) != 0)) {
 						// adjacent vowels over a word boundary
 						if (x == 2)
 							insert_ph = phonPAUSE_SHORT;
-							insert_word_pause = true;
 						else
 							insert_ph = phonPAUSE_VSHORT;
+						insert_word_pause = true;
 					}
 
 					if (((plist3+1)->stresslevel >= 4) && (tr->langopts.vowel_pause & 0x100)) {
@@ -440,17 +439,19 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 						insert_word_pause = true;
 					}
 				}
-				if (option_wordgap > 0)
+				if (option_wordgap > 0) {
 					insert_ph = phonPAUSE_LONG;
 					insert_word_pause = true;
+				}
 			}
 		}
 
 		plist3[2].ph = phoneme_tab[plist3[2].phcode];
 
-		if ((insert_ph == 0) && (phdata.pd_param[pd_APPENDPHONEME] != 0))
+		if ((insert_ph == 0) && (phdata.pd_param[pd_APPENDPHONEME] != 0)) {
 			insert_ph = phdata.pd_param[pd_APPENDPHONEME];
 			insert_word_pause = false;
+		}
 
 		if (deleted == false) {
 			phlist[ix].ph = ph;
