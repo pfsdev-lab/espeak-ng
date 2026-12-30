@@ -1227,8 +1227,13 @@ int Generate(PHONEME_LIST *phoneme_list, int *n_ph, bool resume)
 
 		EndAmplitude();
 
-		if ((p->prepause > 0) && !(p->ph->phflags & phPREVOICE))
-			DoPause(p->prepause, 1);
+		if ((p->prepause > 0) && !(p->ph->phflags & phPREVOICE)) {
+			int pause = p->prepause;
+			if (p->newword & PHLIST_START_OF_WORD)
+				pause = (pause * (100 - param_stack[0].parameter[espeakREDUCE_DELAY])) / 100;
+			if (pause > 0)
+				DoPause(pause, 1);
+		}
 
 		bool done_phoneme_marker = false;
 		if (option_phoneme_events && (p->ph->code != phonEND_WORD)) {
