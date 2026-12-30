@@ -402,7 +402,8 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 				if ((ph->type != phVOWEL) && (tr->langopts.vowel_pause & 0x200)) {
 					// add a pause after a word which ends in a consonant
 					insert_ph = phonPAUSE_NOLINK;
-					insert_word_pause = true;
+					// Preserve the pause before punctuation, but do not reduce it.
+					insert_word_pause = (next->type != phPAUSE);
 				}
 
 				if (next->type == phVOWEL) {
@@ -432,17 +433,17 @@ void MakePhonemeList(Translator *tr, int post_pause, bool start_sentence)
 				}
 			}
 
-			if ((plist3 != plist3_inserted) && (ix > 0) && (next->type != phPAUSE)) {
+			if ((plist3 != plist3_inserted) && (ix > 0)) {
 				if ((x = (tr->langopts.word_gap & 0x7)) != 0) {
 					if ((x > 1) || ((insert_ph != phonPAUSE_SHORT) && (insert_ph != phonPAUSE_NOLINK))) {
 						// don't reduce the pause
 						insert_ph = pause_phonemes[x];
-						insert_word_pause = true;
+						insert_word_pause = (next->type != phPAUSE);
 					}
 				}
 				if (option_wordgap > 0) {
 					insert_ph = phonPAUSE_LONG;
-					insert_word_pause = true;
+					insert_word_pause = (next->type != phPAUSE);
 				}
 			}
 		}
