@@ -41,6 +41,7 @@ public class VoiceSettings {
     public static final String PREF_NUMBER_TIME = "espeak_number_time";
     public static final String PREF_NUMBER_DOT = "espeak_number_dot";
     public static final String PREF_NUMBER_LANGUAGE = "espeak_number_language";
+    public static final String PREF_REDUCE_DELAY = "espeak_reduce_delay";
     public static final int RATE_BOOST_MULTIPLIER = 3;
 
     public static final String PRESET_VARIANT = "variant";
