@@ -260,6 +260,9 @@ public class SpeechSynthesis {
     /** Which punctuation characters to announce. */
     public final Parameter Punctuation = new Parameter(5, 0, 2, UnitType.Punctuation);
 
+    /** Percentage reduction of automatic pauses between words. */
+    public final Parameter ReduceDelay = new Parameter(15, 0, 100, UnitType.Percentage);
+
     public void synthesize(String text, boolean isSsml) {
         nativeSynthesize(text, isSsml);
     }
